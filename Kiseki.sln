@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36705.20 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kiseki", "Kiseki.csproj", "{D3D64FDB-0069-4D54-A8B4-A53850E8094E}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D3D64FDB-0069-4D54-A8B4-A53850E8094E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D3D64FDB-0069-4D54-A8B4-A53850E8094E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D3D64FDB-0069-4D54-A8B4-A53850E8094E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D3D64FDB-0069-4D54-A8B4-A53850E8094E}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0F8B8236-33F8-442C-904E-DC53A32C1ED9}
+	EndGlobalSection
+EndGlobal

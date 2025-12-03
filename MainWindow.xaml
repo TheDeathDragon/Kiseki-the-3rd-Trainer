@@ -1,0 +1,121 @@
+<Window x:Class="Kiseki.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Kiseki"
+        mc:Ignorable="d"
+        Title="空之轨迹 3rd 修改器" Height="360" Width="560"
+        Icon="pack://application:,,,/app.ico"
+        WindowStartupLocation="CenterScreen" Background="#F0F0F0"
+        ResizeMode="CanMinimize">
+    <Grid Margin="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- 顶部状态栏 -->
+        <Border Grid.Row="0" Background="White" CornerRadius="6" Padding="12,10" Margin="0,0,0,8">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse x:Name="StatusIndicator" Width="8" Height="8" Fill="#E53935" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="StatusText" Text="未连接" VerticalAlignment="Center" Margin="8,0,0,0" FontSize="12"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <Button x:Name="LockAllButton" Content="全部锁定" Click="LockAllButton_Click"
+                            Width="80" Height="26" Background="#2196F3" Foreground="White" BorderThickness="0" FontSize="12" Margin="0,0,8,0">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="4"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                    <Button x:Name="MaxAllButton" Content="全部回满" Click="MaxAllButton_Click"
+                            Width="80" Height="26" Background="#4CAF50" Foreground="White" BorderThickness="0" FontSize="12">
+                        <Button.Resources>
+                            <Style TargetType="Border">
+                                <Setter Property="CornerRadius" Value="4"/>
+                            </Style>
+                        </Button.Resources>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 角色卡片列表 -->
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="CharacterList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="White" CornerRadius="6" Padding="12,8" Margin="0,0,0,6" Height="42">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="125"/>
+                                    <ColumnDefinition Width="95"/>
+                                    <ColumnDefinition Width="70"/>
+                                    <ColumnDefinition Width="50"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <!-- 角色名 -->
+                                <TextBlock Grid.Column="0" Text="{Binding Name}" FontWeight="SemiBold" FontSize="13" VerticalAlignment="Center"/>
+
+                                <!-- HP -->
+                                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="HP" Width="24" FontSize="11" Foreground="#666" VerticalAlignment="Center"/>
+                                    <TextBox Text="{Binding CurHp, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Width="48" Height="22" Padding="3,2" BorderBrush="#DDD" FontSize="11" VerticalContentAlignment="Center"/>
+                                    <TextBlock Text="/" VerticalAlignment="Center" Margin="2,0" Foreground="#999" FontSize="11"/>
+                                    <TextBlock Text="{Binding MaxHp}" VerticalAlignment="Center" Foreground="#666" FontSize="11"/>
+                                </StackPanel>
+
+                                <!-- EP -->
+                                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="EP" Width="22" FontSize="11" Foreground="#666" VerticalAlignment="Center"/>
+                                    <TextBox Text="{Binding CurEp, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Width="36" Height="22" Padding="3,2" BorderBrush="#DDD" FontSize="11" VerticalContentAlignment="Center"/>
+                                    <TextBlock Text="/" VerticalAlignment="Center" Margin="2,0" Foreground="#999" FontSize="11"/>
+                                    <TextBlock Text="{Binding MaxEp}" VerticalAlignment="Center" Foreground="#666" FontSize="11"/>
+                                </StackPanel>
+
+                                <!-- CP -->
+                                <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="CP" Width="22" FontSize="11" Foreground="#666" VerticalAlignment="Center"/>
+                                    <TextBox Text="{Binding CurCp, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                             Width="36" Height="22" Padding="3,2" BorderBrush="#DDD" FontSize="11" VerticalContentAlignment="Center"/>
+                                </StackPanel>
+
+                                <!-- 锁定 -->
+                                <CheckBox Grid.Column="4" Content="锁定" IsChecked="{Binding IsLocked, Mode=TwoWay}"
+                                          VerticalAlignment="Center" FontSize="11"/>
+
+                                <!-- 回满按钮 -->
+                                <Button Grid.Column="5" Content="回满" Click="MaxRowButton_Click" HorizontalAlignment="Right"
+                                        Width="44" Height="22" Background="#4CAF50" Foreground="White"
+                                        BorderThickness="0" FontSize="11" VerticalAlignment="Center">
+                                    <Button.Resources>
+                                        <Style TargetType="Border">
+                                            <Setter Property="CornerRadius" Value="3"/>
+                                        </Style>
+                                    </Button.Resources>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- 底部状态 -->
+        <Border Grid.Row="2" Background="White" CornerRadius="6" Padding="12,8" Margin="0,8,0,0" Height="36">
+            <TextBlock x:Name="ProgressText" Text="等待游戏启动..." VerticalAlignment="Center" Foreground="#666" FontSize="11"/>
+        </Border>
+    </Grid>
+</Window>
